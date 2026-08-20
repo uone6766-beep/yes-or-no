@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satu Pertanyaan Untukmu 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Arial,sans-serif;background:linear-gradient(145deg,#fff0f5,#ffd6e5);color:#74334e}.card{width:min(92%,420px);padding:34px 24px;border-radius:30px;text-align:center;background:#ffffffb8;backdrop-filter:blur(12px);box-shadow:0 20px 60px #8d3d5b30}.heart{font-size:42px;animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.2)}}h1{font-family:Georgia,serif;font-size:40px;color:#8b3e5d;margin:10px 0}.intro{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.7}.question{line-height:1.6;margin-bottom:28px}button{border:0;border-radius:30px;padding:15px 28px;font-size:16px;font-weight:bold;cursor:pointer;touch-action:manipulation}#yes{color:white;background:linear-gradient(135deg,#e85b87,#c83e6b);box-shadow:0 8px 20px #c83e6b40}#no{color:#9b536c;background:white;position:relative}.buttons{display:flex;justify-content:center;gap:12px;min-height:55px}.hint{font-size:13px;opacity:.65;min-height:20px}.result{display:none}.result h2{font:32px Georgia,serif;color:#8b3e5d}.result p{line-height:1.7}.float{position:fixed;bottom:-30px;animation:up 7s linear forwards;pointer-events:none;opacity:.5}@keyframes up{to{transform:translateY(-110vh);opacity:0}}.confetti{position:fixed;top:-20px;animation:fall 2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="floating"></div>
+<main class="card">
+<section id="questionPage">
+<div class="heart">💗</div>
+<p class="intro">Aku punya satu pertanyaan...</p>
+<h1>Untuk kamu</h1>
+<p class="question">Apakah kamu mencintaiku? 🥺<br><span>Jawab dengan jujur ya...</span></p>
+<div class="buttons"><button id="yes">YES 💕</button><button id="no">NO 🙈</button></div>
+<p class="hint" id="hint">Pilih salah satu...</p>
+</section>
+<section class="result" id="result">
+<div class="heart">💖</div>
+<h2>Aku tahu! 🥹</h2>
+<p>Ternyata jawabanmu adalah YES.<br>Terima kasih sudah memilihku.<br><strong>Aku juga sangat mencintaimu. ❤️</strong></p>
+<p>✨ Kamu baru saja membuat seseorang bahagia.</p>
+</section>
+</main>
+<script>
+const no=document.getElementById("no"),hint=document.getElementById("hint");let n=0;
+function dodge(e){if(e)e.preventDefault();n++;no.style.transform=`translate(${(Math.random()*2-1)*Math.min(140,innerWidth*.25)}px,${(Math.random()*2-1)*65}px)`;hint.textContent=["Eits, jangan NO 😝","Hehe, hampir saja! 🙈","Tombolnya kabur 😳","Coba YES ajaa 💗","NO-nya nggak boleh 😂"][Math.min(n-1,4)]}
+no.addEventListener("pointerdown",dodge);no.addEventListener("mouseenter",dodge);no.addEventListener("click",dodge);
+document.getElementById("yes").onclick=()=>{document.getElementById("questionPage").style.display="none";document.getElementById("result").style.display="block";for(let i=0;i<45;i++){let x=document.createElement("span");x.className="confetti";x.textContent=["♥","♡","✦","•"][Math.floor(Math.random()*4)];x.style.left=Math.random()*100+"vw";x.style.fontSize=10+Math.random()*15+"px";document.body.appendChild(x);setTimeout(()=>x.remove(),2200)}};
+function floatHeart(){let x=document.createElement("span");x.className="float";x.textContent=Math.random()>.25?"♡":"♥";x.style.left=Math.random()*100+"vw";x.style.fontSize=15+Math.random()*20+"px";document.getElementById("floating").appendChild(x);setTimeout(()=>x.remove(),7000)}setInterval(floatHeart,800);
+</script>
+</body>
+</html>
